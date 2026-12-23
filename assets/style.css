@@ -117,3 +117,9 @@ footer p{font-size:15px}
 html:not(.js) .pin{height:auto}html:not(.js) .stage{position:static;height:auto;overflow:visible;padding:110px var(--gut)}
 html:not(.js) .copy,html:not(.js) .cap{position:static;transform:none;opacity:1;margin-bottom:50px}
 html:not(.js) .shop .room{position:static}html:not(.js) .shop img{position:static;width:100%}
+/* Üstte sabit duran beyaz buton, her zeminde aynı */
+.top .sorgu{background:#fff;color:var(--coal);white-space:nowrap}
+@media(max-width:600px){.top{gap:12px}.top .btn{padding:0 16px}}
+@media(max-width:350px){.top img{width:112px}}
+/* Kısa ekranlı telefonlar: başlık fişin üstüne binmesin */
+@media(max-width:820px) and (max-height:720px) and (orientation:portrait){.hero .copy>p{display:none}.hero .copy{bottom:22px}.hero h1{font-size:34px}.hero .acts{margin-top:16px;gap:10px}.hero .btn{min-height:48px}}
