@@ -6,6 +6,7 @@
 const API = '';
 
 const ORNEK = [
+  { no: 'SRV00100', tel: '5555550100', cihaz: 'Telefon', durum: 'isleme', kayit: '2026-12-23', guncelleme: '2026-12-23' },
   { no: 'SRV00101', tel: '5555550101', cihaz: 'Televizyon', durum: 'fiyat', kayit: '2026-12-22', guncelleme: '2026-12-23' },
   { no: 'SRV00102', tel: '5555550102', cihaz: 'Dikey süpürge', durum: 'malzeme', kayit: '2026-12-17', guncelleme: '2026-12-21' },
   { no: 'SRV00103', tel: '5555550103', cihaz: 'Dizüstü bilgisayar', durum: 'test', kayit: '2026-12-15', guncelleme: '2026-12-23' },
@@ -13,12 +14,13 @@ const ORNEK = [
 ];
 
 /* Akınsoft'taki durum adları bu anahtarlara eşlenecek */
-const ADIM = ['Fiyat onayı bekliyor', 'Malzeme bekliyor', 'Test ediliyor', 'Tamir tamamlandı'];
+const ADIM = ['İşleme girdi', 'Fiyat onayı bekliyor', 'Malzeme bekliyor', 'Test ediliyor', 'Tamir tamamlandı'];
 const DURUM = {
-  fiyat: [0, 'Fiyat onayınız bekleniyor', 'Onarıma başlamak için onayınız gerekiyor. 0850 259 59 22’yi arayabilirsiniz.'],
-  malzeme: [1, 'Malzeme bekleniyor', 'Gerekli malzeme geldiğinde onarıma devam edeceğiz.'],
-  test: [2, 'Cihazınız test ediliyor', 'Çalışmasını atölyemizde kontrol ediyoruz.'],
-  tamam: [3, 'Cihazınızın tamiri tamamlandı', 'Teslim için 0850 259 59 22’yi arayabilirsiniz.'],
+  isleme: [0, 'Cihazınız işleme girdi', 'Kaydınız açıldı, cihazınız inceleme sırasında.'],
+  fiyat: [1, 'Fiyat onayınız bekleniyor', 'Onarıma başlamak için onayınız gerekiyor. 0850 259 59 22’yi arayabilirsiniz.'],
+  malzeme: [2, 'Malzeme bekleniyor', 'Gerekli malzeme geldiğinde onarıma devam edeceğiz.'],
+  test: [3, 'Cihazınız test ediliyor', 'Çalışmasını atölyemizde kontrol ediyoruz.'],
+  tamam: [4, 'Cihazınızın tamiri tamamlandı', 'Teslim için 0850 259 59 22’yi arayabilirsiniz.'],
 };
 
 const $ = s => document.querySelector(s), form = $('#sorgu'), out = $('#sonuc'), err = $('#s-err'), btn = form.querySelector('button');
