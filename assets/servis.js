@@ -6,21 +6,19 @@
 const API = '';
 
 const ORNEK = [
-  { no: 'SRV00101', tel: '5555550101', cihaz: 'Televizyon', durum: 'inceleme', kayit: '2026-12-22', guncelleme: '2026-12-23' },
-  { no: 'SRV00102', tel: '5555550102', cihaz: 'Dikey süpürge', durum: 'parca', kayit: '2026-12-17', guncelleme: '2026-12-21' },
-  { no: 'SRV00103', tel: '5555550103', cihaz: 'Dizüstü bilgisayar', durum: 'hazir', kayit: '2026-12-15', guncelleme: '2026-12-23' },
-  { no: 'SRV00104', tel: '5555550104', cihaz: 'Elektrikli scooter', durum: 'teslim', kayit: '2026-12-08', guncelleme: '2026-12-14' },
+  { no: 'SRV00101', tel: '5555550101', cihaz: 'Televizyon', durum: 'fiyat', kayit: '2026-12-22', guncelleme: '2026-12-23' },
+  { no: 'SRV00102', tel: '5555550102', cihaz: 'Dikey süpürge', durum: 'malzeme', kayit: '2026-12-17', guncelleme: '2026-12-21' },
+  { no: 'SRV00103', tel: '5555550103', cihaz: 'Dizüstü bilgisayar', durum: 'test', kayit: '2026-12-15', guncelleme: '2026-12-23' },
+  { no: 'SRV00104', tel: '5555550104', cihaz: 'Elektrikli scooter', durum: 'tamam', kayit: '2026-12-08', guncelleme: '2026-12-14' },
 ];
 
 /* Akınsoft'taki durum adları bu anahtarlara eşlenecek */
-const ADIM = ['Kayıt alındı', 'İnceleniyor', 'Onarımda', 'Teslime hazır', 'Teslim edildi'];
+const ADIM = ['Fiyat onayı bekliyor', 'Malzeme bekliyor', 'Test ediliyor', 'Tamir tamamlandı'];
 const DURUM = {
-  kayit: [0, 'Kaydınız alındı', 'Cihazınız inceleme sırasında.'],
-  inceleme: [1, 'Cihazınız inceleniyor', 'Teknisyenimiz arızayı tespit ediyor.'],
-  parca: [2, 'Yedek parça bekleniyor', 'Parça geldiğinde onarıma devam edeceğiz.'],
-  onarim: [2, 'Cihazınız onarımda', 'Onarım atölyemizde sürüyor.'],
-  hazir: [3, 'Teslim almaya hazır', 'Cihazınızı Alican Sokak No: 7’den mesai saatleri içinde alabilirsiniz.'],
-  teslim: [4, 'Cihazınız teslim edildi', 'Sorun yaşarsanız servis numaranızla bizi arayın.'],
+  fiyat: [0, 'Fiyat onayınız bekleniyor', 'Onarıma başlamak için onayınız gerekiyor. 0850 259 59 22’yi arayabilirsiniz.'],
+  malzeme: [1, 'Malzeme bekleniyor', 'Gerekli malzeme geldiğinde onarıma devam edeceğiz.'],
+  test: [2, 'Cihazınız test ediliyor', 'Çalışmasını atölyemizde kontrol ediyoruz.'],
+  tamam: [3, 'Cihazınızın tamiri tamamlandı', 'Teslim için 0850 259 59 22’yi arayabilirsiniz.'],
 };
 
 const $ = s => document.querySelector(s), form = $('#sorgu'), out = $('#sonuc'), err = $('#s-err'), btn = form.querySelector('button');
@@ -34,14 +32,14 @@ async function getir(no, tel) {
   const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ no, tel }) });
   if (r.status === 404) return null;
   if (r.status === 429) throw Error('Çok fazla deneme yapıldı. Birkaç dakika sonra yeniden deneyin.');
-  if (!r.ok) throw Error('Durum bilgisi şu an alınamıyor. Biraz sonra deneyin ya da 0850 259 59 22’yi arayın.');
+  if (!r.ok) throw Error('Durum bilgisi şu an alınamıyor. Biraz sonra deneyin ya da 0850 259 59 22’yi arayın.');
   return r.json();
 }
 
 const FIS = son => `<svg viewBox="0 0 44 62" aria-hidden="true"><path d="M17 0h10v12H17z" fill="#fff"/><path d="M13 12h18l5 9v17a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V21z" fill="#fff"/><path d="M14 42h5v12a2.5 2.5 0 0 1-5 0zM25 42h5v12a2.5 2.5 0 0 1-5 0z" fill="#ffd24a"/>${son ? '<path d="M3 44h38v12a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#ffd24a"/>' : ''}</svg>`;
 
 function goster(k) {
-  const [i, baslik, not] = DURUM[k.durum] || [0, 'Kaydınız işlemde', 'Ayrıntı için 0850 259 59 22’yi arayın.'];
+  const [i, baslik, not] = DURUM[k.durum] || [0, 'Kaydınız işlemde', 'Ayrıntı için 0850 259 59 22’yi arayın.'];
   const satir = (a, b) => [el('dt', { textContent: a }), el('dd', { textContent: b })];
   const ol = el('ol', { className: 'adim' }, ...ADIM.map((a, n) => {
     const li = el('li', { className: n < i ? 'gecti' : n === i ? 'simdi' : '' }, el('i'), a);
