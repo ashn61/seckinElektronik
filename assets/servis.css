@@ -1,0 +1,32 @@
+.durum{color:#fff;--ink:#fff;--on:var(--blue)}
+.durum main{min-height:calc(100svh - 120px);padding-top:clamp(110px,14vw,170px);padding-bottom:90px;align-items:start}
+.durum h1{font-size:clamp(38px,5vw,72px)}
+#sorgu{margin-top:34px}
+#ornek{margin-top:24px}
+#ornek p{font-size:16px}
+#ornekler{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ornekler button{min-height:44px;padding:0 16px;border:1.5px solid #fff;border-radius:99px;background:none;color:#fff;font:500 16px/1 Figtree,sans-serif;cursor:pointer}
+#ornekler button:hover{background:#fff;color:var(--blue)}
+#sonuc{outline:0;padding-top:8px}
+#sonuc .bos{font:500 clamp(22px,2.2vw,30px)/1.3 Gabarito,Figtree,sans-serif;max-width:20em}
+#sonuc h2{font-size:clamp(30px,3.6vw,52px)}
+#sonuc .not{margin-top:14px;font-size:19px;max-width:42ch}
+#sonuc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:26px 0 0}
+#sonuc dt{opacity:.9}#sonuc dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+/* Adımlar bir kablo üzerinde; fiş bulunulan adımda durur, teslimde prize girer */
+.adim{list-style:none;margin:40px 0 0;padding:0}
+.adim li{position:relative;padding:0 0 34px 62px;min-height:74px;font:500 21px/1.3 Gabarito,Figtree,sans-serif}
+.adim li::before{content:"";position:absolute;left:14px;top:12px;bottom:-12px;width:10px;border-radius:5px;background:#0d5c9e}
+.adim li:last-child::before{display:none}
+.adim li:last-child{padding-bottom:0;min-height:44px}
+.adim .gecti::before{background:#fff}
+.adim li>i{position:absolute;left:9px;top:2px;width:20px;height:20px;border-radius:50%;background:#0d5c9e;border:4px solid #0d5c9e}
+.adim .gecti>i{background:var(--blue);border-color:#fff}
+.adim .simdi>i{display:none}
+.adim .simdi{font-size:27px;font-weight:600}
+.adim svg{position:absolute;left:-3px;top:-12px;width:44px;height:62px}
+.adim span{display:block;font:400 16px/1.45 Figtree,sans-serif;margin-top:2px}
+@media(max-width:820px){.durum main{padding-top:104px}}
+@media(prefers-reduced-motion:no-preference){.adim svg{animation:tak .6s cubic-bezier(.2,.8,.2,1)}@keyframes tak{from{transform:translateY(-34px)}}}
+.durum .top{background:var(--blue)}
+#sonuc{scroll-margin-top:92px}
